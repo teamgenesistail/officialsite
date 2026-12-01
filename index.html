@@ -2,7 +2,6 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <!-- ▼ スマホ画面に正しく合わせるための必須タグを追加 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="VXEOMQ946haYJz6pQ2nXG8gtX57U3Tu-guoNrNsiBOY" />
   <title class="translate" data-ja="Team GENESiS TaiL 公式 | STEM Racing チーム" data-en="Team GENESiS TaiL Official | STEM Racing Team">Team GENESiS TaiL 公式 | STEM Racing チーム</title>
@@ -17,6 +16,22 @@
   <meta property="og:description" content="STEM Racingに取り組む学生レーシングチーム、Team GENESiS TaiLの公式サイトです。">
   <meta property="og:url" content="https://teamgenesistail.github.io/">
   <meta property="og:locale" content="ja_JP">
+
+  <!-- 構造化データ (JSON-LD) でGoogle検索にチーム情報を正確に伝達 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SportsTeam",
+    "name": "Team GENESiS TaiL",
+    "url": "https://teamgenesistail.github.io/",
+    "logo": "https://teamgenesistail.github.io/teamgenesis.png",
+    "description": "STEM Racingに取り組む学生レーシングチーム。日本大会優勝、世界大会トップ20入りを目標にミニチュアF1カーの設計・製作やマーケティング活動を行っています。",
+    "sport": "STEM Racing (F1 in Schools)",
+    "sameAs": [
+      "https://www.instagram.com/genesis_tail_japan"
+    ]
+  }
+  </script>
 
   <link rel="icon" href="icon.png" type="image/png">
   <style>
@@ -268,21 +283,34 @@
       animation: heroFadeIn 1s ease-out forwards;
     }
 
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     /* ==========================================================================
        5. Section: STEM & About
        ========================================================================== */
-    #stem {
+    #stem,
+    #about {
       position: relative;
       overflow: hidden;
+      background-color: #000000;
       border-bottom: 3px solid #ffffff;
-      padding: 88px 24px;
+      padding: 100px 24px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
     }
 
-    /* 背景画像の設定 */
     #stem::before {
       content: "";
       position: absolute;
@@ -290,27 +318,31 @@
       background-image: url("stmcar.jpg");
       background-repeat: no-repeat;
       background-position: center center;
-      background-size: cover; /* ロゴ全体を見せたい場合は contain または 80% auto に変更 */
-      opacity: 0.25;          /* 透明度（0.1〜0.4くらいが見やすいです） */
+      background-size: cover;
+      opacity: 0.25;
       pointer-events: none;
       z-index: 0;
     }
 
-    /* 見出しとイベントカードを画像より手前に表示 */
+    #about::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("stmcar4.webp");
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover;
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 0;
+    }
+
     #stem h2,
-    #stem .event-list {
+    #stem .stem-container,
+    #about h2,
+    #about .about-container {
       position: relative;
       z-index: 1;
-    }
-    
-    #stem,
-    #about {
-      border-bottom: 3px solid #ffffff;
-      padding: 100px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
     }
 
     #stem h2 {
@@ -389,33 +421,6 @@
       white-space: pre-line;
     }
 
-#about {
-      position: relative;
-      overflow: hidden;
-      background-color: #000000;
-    }
-
-    /* 背景画像の設定 */
-    #about::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: url("stmcar4.webp");
-      background-repeat: no-repeat;
-      background-position: center center;
-      background-size: cover; /* ロゴ全体を見せたい場合は contain に変更 */
-      opacity: 0.25;          /* 透明度（0.15〜0.35くらいが文字が読みやすいです） */
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* 見出しと本文・写真を背景画像より手前に表示 */
-    #about h2,
-    #about .about-container {
-      position: relative;
-      z-index: 1;
-    }
-
     /* ==========================================================================
        6. Section: Event
        ========================================================================== */
@@ -431,7 +436,6 @@
       align-items: center;
     }
 
-    /* 背景画像の設定 */
     #event::before {
       content: "";
       position: absolute;
@@ -439,13 +443,12 @@
       background-image: url("stmcar2.avif");
       background-repeat: no-repeat;
       background-position: center center;
-      background-size: cover; /* ロゴ全体を見せたい場合は contain または 80% auto に変更 */
-      opacity: 0.25;          /* 透明度（0.1〜0.4くらいが見やすいです） */
+      background-size: cover;
+      opacity: 0.25;
       pointer-events: none;
       z-index: 0;
     }
 
-    /* 見出しとイベントカードを画像より手前に表示 */
     #event h2,
     #event .event-list {
       position: relative;
@@ -674,7 +677,7 @@
       background-repeat: no-repeat;
       background-position: center center;
       background-size: 100% auto;
-      opacity: 0.35; /* ← 0.15 から 0.3〜0.45 くらいに上げると明るくなります */
+      opacity: 0.35;
       pointer-events: none;
       z-index: 0;
     }
@@ -1033,20 +1036,18 @@
         padding: 20px 16px;
       }
     }
-    /* 横幅1200px以上の大きなPCモニターでは、画面幅に合わせて全体を自動拡大 */
-@media (min-width: 1201px) {
-  body {
-    zoom: calc(100vw / 1280);
-  }
-}
 
-/* タブレット〜小さめノートPC（769px〜1199px）では、はみ出さないよう自動縮小 */
-@media (min-width: 769px) and (max-width: 1199px) {
-  body {
-    zoom: calc(100vw / 1150);
-  }
-}
+    @media (min-width: 1201px) {
+      body {
+        zoom: calc(100vw / 1280);
+      }
+    }
 
+    @media (min-width: 769px) and (max-width: 1199px) {
+      body {
+        zoom: calc(100vw / 1150);
+      }
+    }
   </style>
 </head>
 <body>
@@ -1075,6 +1076,7 @@
 
 <main>
   <section id="hero">
+    <h1 class="visually-hidden">Team GENESiS TaiL 公式ウェブサイト - STEM Racing チーム</h1>
     <div class="hero-content">
       <img src="teamgenesis.png" alt="Team GENESiS TaiL" class="hero-logo">
     </div>
@@ -1100,13 +1102,13 @@
 
   <section id="about">
     <h2 class="translate" data-ja="チーム概要" data-en="About Us">チーム概要</h2>
-    
+
     <div class="about-container">
       <div class="about-text-box">
         <p class="about-text translate"
-           data-ja="Team GENESiS TaiLは、2025年10月に始動した少数精鋭のレーシングチームです。日本大会優勝、そして世界大会トップ20入りを目標に掲げ、日々挑戦を続けています。"
-           data-en="Launched in October 2025, Team GENESiS TaiL is a tight-knit team of dedicated members.&#10;Kosuke Takahashi—representative of &quot;Takahashi Racing,&quot; the first-ever racing team formed by high school student volunteers—serves as our Project Leader.&#10;We are taking on the challenge every day with our sights set on winning the National Championship and finishing in the Top 20 at the World Finals.">Team GENESiS TaiLは、2025年10月に始動した少数精鋭のレーシングチームです。
-          日本大会優勝、そして世界大会トップ20入りを目標に掲げ、日々挑戦を続けています。</p>
+           data-ja="Team GENESiS TaiLは、2025年10月に始動した少数精鋭のレーシングチームです。&#10;日本大会優勝、そして世界大会トップ20入りを目標に掲げ、日々挑戦を続けています。"
+           data-en="Launched in October 2025, Team GENESiS TaiL is a tight-knit team of dedicated members.&#10;We are taking on the challenge every day with our sights set on winning the National Championship and finishing in the Top 20 at the World Finals.">Team GENESiS TaiLは、2025年10月に始動した少数精鋭のレーシングチームです。
+日本大会優勝、そして世界大会トップ20入りを目標に掲げ、日々挑戦を続けています。</p>
       </div>
 
       <div class="about-image-box">
@@ -1124,7 +1126,7 @@
           <div class="event-summary-main">
             <div class="event-meta">
               <span class="event-status upcoming translate" data-ja="開催予定" data-en="UPCOMING">開催予定</span>
-              <time class="event-date datetime translate" data-ja="2027-03(予定)" data-en="2027-03(UPCOMING)">2027.03（予定）</time>
+              <time class="event-date datetime translate" datetime="2027-03" data-ja="2027.03（予定）" data-en="2027.03 (UPCOMING)">2027.03（予定）</time>
             </div>
             <h3 class="event-title translate"
                 data-ja="STEM Racing Japan National Finals 2026"
@@ -1135,7 +1137,7 @@
 
         <div class="event-detail">
           <p class="event-place translate"
-             data-ja="Tokyo Innovation Base (TIB)"
+             data-ja="Tokyo Innovation Base (TiB)"
              data-en="Venue: Tokyo Innovation Base (TiB)">Tokyo Innovation Base (TiB)</p>
           <p class="event-desc translate"
              data-ja="世界大会出場権をかけて日本全国のチームが競い合う公式大会です。マシン開発・プレゼンテーション・マーケティングの総合力で優勝を目指します。"
@@ -1147,7 +1149,7 @@
 
   <section id="member">
     <h2 class="translate" data-ja="メンバー" data-en="Member">メンバー</h2>
-   
+
     <div class="member-grid">
       <div class="member-card">
         <a href="member-osuke.html" class="member-link">
@@ -1308,40 +1310,35 @@
     lastScrollY = currentScrollY;
   }, { passive: true });
 
-// コマンドの配列と、完成したときの移動先URLをペアで定義
-const secretCommands = [
-  {
-    keys: ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'],
-    url: 'genesis_virus_simulation_intro.html'
-  },
-  {
-    keys: ['y', 'o', 'k', 'o', 'k', 'a', 'w', 'a'],
-    url: 'https://www.google.com'
-  }
-];
-
-// 各コマンドの現在の入力位置を記録する配列（最初はすべて 0）
-const commandIndices = secretCommands.map(() => 0);
-
-document.addEventListener('keydown', (e) => {
-  // 入力されたキーを小文字に揃えて判定（大文字でも反応するようにする）
-  const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-
-  secretCommands.forEach((command, i) => {
-    if (key === command.keys[commandIndices[i]]) {
-      commandIndices[i]++;
-      
-      // すべて正しく入力されたら、そのコマンドに設定されたURLへ移動
-      if (commandIndices[i] === command.keys.length) {
-        commandIndices.fill(0);
-        window.location.href = command.url;
-      }
-    } else {
-      // 途中で間違えたらリセット（1文字目と一致していれば 1 からカウント）
-      commandIndices[i] = (key === command.keys[0]) ? 1 : 0;
+  const secretCommands = [
+    {
+      keys: ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'],
+      url: 'genesis_virus_simulation_intro.html'
+    },
+    {
+      keys: ['y', 'o', 'k', 'o', 'k', 'a', 'w', 'a'],
+      url: 'https://www.google.com'
     }
+  ];
+
+  const commandIndices = secretCommands.map(() => 0);
+
+  document.addEventListener('keydown', (e) => {
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+
+    secretCommands.forEach((command, i) => {
+      if (key === command.keys[commandIndices[i]]) {
+        commandIndices[i]++;
+
+        if (commandIndices[i] === command.keys.length) {
+          commandIndices.fill(0);
+          window.location.href = command.url;
+        }
+      } else {
+        commandIndices[i] = (key === command.keys[0]) ? 1 : 0;
+      }
+    });
   });
-});
 </script>
 </body>
 </html>
