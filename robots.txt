@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://teamgenesistail.github.io/sitemap.xml
+Sitemap: https://teamgenesistail.github.io/officialsite/sitemap.xml
