@@ -1316,7 +1316,33 @@
         konamiIndex = 0;
         window.location.href = 'genesis_virus_simulation_intro.html'; // ← 移動先のHTMLファイル名やURLに変更
       }
-    } else {
+    }
+    else {
+      // 途中で間違えたら最初からやり直し（ただし1文字目の↑だった場合は1からカウント）
+      konamiIndex = (key === konamiCode[0]) ? 1 : 0;
+    }
+
+      const konamiCode = [
+    'y', 'o',
+    'k', 'o',
+    'k', 'a',
+    'w', 'a',
+  ];
+  let konamiIndex = 0;
+
+  document.addEventListener('keydown', (e) => {
+    // 入力されたキーを小文字に揃えて判定（大文字のBやAでも反応するようにする）
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+
+    if (key === konamiCode[konamiIndex]) {
+      konamiIndex++;
+      // すべて正しく入力されたらページ移動
+      if (konamiIndex === konamiCode.length) {
+        konamiIndex = 0;
+        window.location.href = 'google.com'; // ← 移動先のHTMLファイル名やURLに変更
+      }
+    }
+    else {
       // 途中で間違えたら最初からやり直し（ただし1文字目の↑だった場合は1からカウント）
       konamiIndex = (key === konamiCode[0]) ? 1 : 0;
     }
