@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- ▼ スマホ画面に正しく合わせるための必須タグを追加 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title class="translate" data-ja="Team GENESiS TaiL 公式" data-en="Team GENESiS TaiL Official">Team GENESiS TaiL 公式</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <style>
+    /* ==========================================================================
+       1. Base & Reset
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      line-height: 1.8;
+      line-break: strict;
+      word-break: normal;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    section[id] {
+      scroll-margin-top: 24px;
+    }
+
+    /* ==========================================================================
+       2. Header & Navigation
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: 100px;
+      background-color: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid #ffffff;
+      transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .site-header.is-hidden {
+      transform: translateY(-100%);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-img {
+      width: 150px;
+      height: 50px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-list a {
+      position: relative;
+      text-decoration: none;
+      color: #f0f8ff;
+      font-weight: bold;
+      padding-bottom: 4px;
+      transition: color 0.2s;
+    }
+
+    .nav-list a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: #ffffff;
+      transition: width 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .nav-list a:hover {
+      color: #aaaaaa;
+    }
+
+    .nav-list a:hover::after {
+      width: 100%;
+    }
+
+    /* Language Switch */
+    .lang-switch {
+      position: relative;
+      display: inline-block;
+      width: 68px;
+      height: 28px;
+      cursor: pointer;
+    }
+
+    .lang-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background-color: #222222;
+      border: 1px solid #555555;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 9px;
+      transition: 0.3s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 28px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      border-radius: 20px;
+      transition: transform 0.3s ease;
+      z-index: 1;
+    }
+
+    .lang-text {
+      font-size: 11px;
+      font-weight: bold;
+      z-index: 2;
+      transition: color 0.3s;
+      user-select: none;
+    }
+
+    .lang-text.ja {
+      color: #000000;
+    }
+
+    .lang-text.en {
+      color: #aaaaaa;
+    }
+
+    .lang-switch input:checked + .slider::before {
+      transform: translateX(32px);
+    }
+
+    .lang-switch input:checked + .slider .ja {
+      color: #aaaaaa;
+    }
+
+    .lang-switch input:checked + .slider .en {
+      color: #000000;
+    }
+
+    /* ==========================================================================
+       3. Common Section Heading & Button Styles
+       ========================================================================== */
+    main section h2 {
+      text-align: center;
+      font-size: 2rem;
+      color: #ffffff;
+      margin: 0 auto 48px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #ffffff;
+      width: fit-content;
+      letter-spacing: 0.05em;
+    }
+
+    .sponsor-btn,
+    .disclosure-btn {
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      transition: color 0.3s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .sponsor-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -10%;
+      width: 0%;
+      height: 100%;
+      background-color: #ffffff;
+      transform: skewX(-15deg);
+      transition: width 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+      z-index: -1;
+    }
+
+    .sponsor-btn:hover::before {
+      width: 120%;
+    }
+
+    .sponsor-btn:hover {
+      background-color: transparent;
+      color: #000000;
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       4. Hero Section
+       ========================================================================== */
+    #hero {
+      background-color: #000000;
+      min-height: calc(100vh - 100px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 3px solid #ffffff;
+      padding: 40px 0;
+    }
+
+    .hero-content {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-logo {
+      width: 90%;
+      max-width: 1100px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      opacity: 0.72;
+      animation: heroFadeIn 1s ease-out forwards;
+    }
+
+    /* ==========================================================================
+       5. Section: STEM & About
+       ========================================================================== */
+    #stem {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 3px solid #ffffff;
+      padding: 88px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* 背景画像の設定 */
+    #stem::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("stmcar.jpg");
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover; /* ロゴ全体を見せたい場合は contain または 80% auto に変更 */
+      opacity: 0.25;          /* 透明度（0.1〜0.4くらいが見やすいです） */
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 見出しとイベントカードを画像より手前に表示 */
+    #stem h2,
+    #stem .event-list {
+      position: relative;
+      z-index: 1;
+    }
+    
+    #stem,
+    #about {
+      border-bottom: 3px solid #ffffff;
+      padding: 100px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #stem h2 {
+      max-width: 820px;
+      line-height: 1.4;
+    }
+
+    #about h2 {
+      letter-spacing: 0.06em;
+    }
+
+    .stem-container,
+    .about-container {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+    }
+
+    .stem-image-box,
+    .about-image-box {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .stem-img,
+    .about-img {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      border: 2px solid #ffffff;
+      border-radius: 12px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .stem-img:hover,
+    .about-img:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(255, 255, 255, 0.12);
+    }
+
+    .stem-text-box,
+    .about-text-box {
+      flex: 1.2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #stem p {
+      max-width: 580px;
+      width: 100%;
+      margin: 0 auto;
+      text-align: left;
+      color: #f0f2f5;
+      font-size: 1.05rem;
+      line-height: 2;
+    }
+
+    #about .about-text {
+      max-width: 580px;
+      width: 100%;
+      margin: 0 auto;
+      text-align: left;
+      color: #f0f2f5;
+      font-size: 1.05rem;
+      line-height: 2.1;
+      letter-spacing: 0.02em;
+      white-space: pre-line;
+    }
+
+#about {
+      position: relative;
+      overflow: hidden;
+      background-color: #000000;
+    }
+
+    /* 背景画像の設定 */
+    #about::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("stmcar4.webp");
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover; /* ロゴ全体を見せたい場合は contain に変更 */
+      opacity: 0.25;          /* 透明度（0.15〜0.35くらいが文字が読みやすいです） */
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 見出しと本文・写真を背景画像より手前に表示 */
+    #about h2,
+    #about .about-container {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       6. Section: Event
+       ========================================================================== */
+    #event {
+      position: relative;
+      overflow: hidden;
+      background-color: #000000;
+      border-bottom: 3px solid #ffffff;
+      padding: 88px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* 背景画像の設定 */
+    #event::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("stmcar2.avif");
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover; /* ロゴ全体を見せたい場合は contain または 80% auto に変更 */
+      opacity: 0.25;          /* 透明度（0.1〜0.4くらいが見やすいです） */
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 見出しとイベントカードを画像より手前に表示 */
+    #event h2,
+    #event .event-list {
+      position: relative;
+      z-index: 1;
+    }
+
+    .event-list {
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .event-card {
+      background-color: #0d0d0d;
+      border: 2px solid #ffffff;
+      border-radius: 12px;
+      text-align: left;
+      overflow: hidden;
+      transition: background-color 0.25s, border-color 0.25s, transform 0.2s;
+    }
+
+    .event-card:hover {
+      background-color: #242424;
+      border-color: #cccccc;
+      transform: translateY(-2px);
+    }
+
+    .event-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 28px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      user-select: none;
+    }
+
+    .event-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .event-summary-main {
+      flex: 1;
+    }
+
+    .event-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .event-status {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: bold;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: 50px;
+    }
+
+    .event-status.upcoming {
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    .event-date {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #cccccc;
+      letter-spacing: 0.03em;
+    }
+
+    .event-title {
+      font-size: 1.3rem;
+      margin: 0;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+
+    .event-toggle-icon {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border: 1.5px solid #ffffff;
+      border-radius: 50%;
+    }
+
+    .event-toggle-icon::before,
+    .event-toggle-icon::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      background-color: #ffffff;
+      transform: translate(-50%, -50%);
+      transition: transform 0.25s ease;
+    }
+
+    .event-toggle-icon::before {
+      width: 12px;
+      height: 2px;
+    }
+
+    .event-toggle-icon::after {
+      width: 2px;
+      height: 12px;
+    }
+
+    .event-card:hover .event-toggle-icon {
+      background-color: #ffffff;
+    }
+
+    .event-card:hover .event-toggle-icon::before,
+    .event-card:hover .event-toggle-icon::after {
+      background-color: #000000;
+    }
+
+    .event-card[open] .event-toggle-icon::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+      opacity: 0;
+    }
+
+    .event-detail {
+      padding: 24px 32px 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      animation: fadeInDetail 0.25s ease;
+    }
+
+    .event-place {
+      font-size: 0.92rem;
+      font-weight: bold;
+      color: #cccccc;
+      margin: 0 0 12px;
+      text-align: left;
+    }
+
+    .event-desc {
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: #f0f2f5;
+      margin: 0;
+      text-align: left;
+    }
+
+    /* ==========================================================================
+       7. Section: Member
+       ========================================================================== */
+    #member {
+      position: relative;
+      overflow: hidden;
+      background-color: #000000;
+      border-bottom: 3px solid #ffffff;
+      max-width: 100%;
+      margin: 0;
+      padding: 88px 20px;
+      text-align: center;
+    }
+
+    .member-link {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .member-grid {
+      max-width: 1000px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 50px 30px;
+    }
+
+    .member-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .member-img {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      display: block;
+      margin: 0 auto 16px;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .member-card:hover .member-img {
+      transform: scale(1.03);
+      border-color: #ffffff;
+      box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15);
+    }
+
+    .member-role {
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin: 0 0 8px 0;
+      color: #ffffff;
+    }
+
+    .member-name {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin: 0;
+      color: #ffffff;
+    }
+
+    #member::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("teamgenesis2.avif");
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: 100% auto;
+      opacity: 0.35; /* ← 0.15 から 0.3〜0.45 くらいに上げると明るくなります */
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #member h2,
+    #member .member-grid {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       8. Section: Services / Sponsors
+       ========================================================================== */
+    #services {
+      background-color: #000000;
+      border-bottom: 3px solid #ffffff;
+      max-width: 100%;
+      margin: 0;
+      padding: 88px 20px;
+      text-align: center;
+    }
+
+    #services p {
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto 32px;
+      text-align: center;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #f0f2f5;
+    }
+
+    .sponsor-btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .sponsor-btn {
+      display: inline-block;
+      background-color: transparent;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: bold;
+      padding: 12px 36px;
+      border-radius: 50px;
+    }
+
+    /* ==========================================================================
+       9. Footer
+       ========================================================================== */
+    .site-footer {
+      background-color: #000000;
+      color: #ffffff;
+      padding: 60px 20px 24px;
+    }
+
+    .footer-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .footer-left {
+      flex: 1;
+      max-width: 480px;
+    }
+
+    .instagram-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 35px;
+      transition: opacity 0.2s;
+    }
+
+    .instagram-link:hover {
+      opacity: 0.8;
+    }
+
+    .instagram-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .trademark-text {
+      font-size: 0.85rem;
+      line-height: 1.8;
+      margin: 0 0 35px 0;
+      color: #f0f2f5;
+      text-align: left;
+    }
+
+    .trademark-text strong {
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .button-wrapper {
+      text-align: center;
+    }
+
+    .disclosure-btn {
+      display: inline-block;
+      background-color: #ffffff;
+      color: #000000;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: bold;
+      padding: 12px 50px;
+      border-radius: 50px;
+    }
+
+    .disclosure-btn:hover {
+      background-color: #e2e6f0;
+    }
+
+    .footer-right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .footer-logo {
+      max-width: 100%;
+      height: auto;
+      max-height: 320px;
+    }
+
+    .footer-contact {
+      max-width: 1100px;
+      margin: 40px auto 0;
+      padding: 24px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .footer-contact-item {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      text-align: center;
+      color: #f0f2f5;
+    }
+
+    .footer-contact-item a {
+      color: #ffffff;
+      text-decoration: none;
+      transition: opacity 0.2s, border-color 0.2s;
+      border-bottom: 1px solid transparent;
+    }
+
+    .footer-contact-item a:hover {
+      opacity: 0.8;
+      border-bottom-color: #ffffff;
+    }
+
+    .footer-copyright {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-top: 20px;
+      border-top: 2px solid rgba(255, 255, 255, 0.2);
+      text-align: center;
+    }
+
+    .footer-copyright p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #cccccc;
+    }
+
+    /* ==========================================================================
+       10. Animations & Responsive
+       ========================================================================== */
+    @keyframes heroFadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 0.72; transform: scale(1); }
+    }
+
+    @keyframes fadeInDetail {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .site-header {
+        height: auto;
+        min-height: 72px;
+        padding: 10px 0;
+      }
+
+      .header-inner {
+        padding: 0 12px;
+        gap: 8px;
+      }
+
+      .logo-img {
+        width: 104px;
+        height: auto;
+        flex-shrink: 0;
+      }
+
+      .nav-list {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .nav-list a {
+        font-size: 0.8rem;
+        white-space: nowrap;
+      }
+
+      .lang-switch {
+        width: 58px;
+        height: 24px;
+        transform: scale(0.95);
+      }
+
+      .slider::before {
+        height: 16px;
+        width: 24px;
+      }
+
+      .lang-switch input:checked + .slider::before {
+        transform: translateX(26px);
+      }
+
+      .lang-text {
+        font-size: 10px;
+      }
+
+      #hero {
+        min-height: calc(100vh - 72px);
+      }
+
+      .hero-logo {
+        width: 94%;
+      }
+
+      #stem {
+        padding: 48px 18px;
+      }
+
+      #stem h2 {
+        font-size: 1.5rem;
+        margin-bottom: 24px;
+      }
+
+      #about {
+        padding: 56px 20px;
+      }
+
+      #about h2 {
+        font-size: 1.6rem;
+        margin-bottom: 28px;
+      }
+
+      .stem-container,
+      .about-container {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .stem-img,
+      .about-img {
+        max-width: 100%;
+      }
+
+      #stem p {
+        font-size: 0.95rem;
+        line-height: 1.8;
+      }
+
+      #about .about-text {
+        font-size: 0.96rem;
+        line-height: 1.9;
+      }
+
+      .event-summary {
+        padding: 20px;
+      }
+
+      .event-detail {
+        padding: 18px 20px 24px;
+      }
+
+      .event-title {
+        font-size: 1.1rem;
+      }
+
+      .event-desc {
+        font-size: 0.92rem;
+      }
+
+      .member-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px 15px;
+      }
+
+      .member-img {
+        max-width: 100%;
+      }
+
+      .member-role {
+        font-size: 1.1rem;
+      }
+
+      .member-name {
+        font-size: 1.2rem;
+      }
+
+      .footer-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+      }
+
+      .instagram-link {
+        justify-content: center;
+        font-size: 1.25rem;
+      }
+
+      .footer-contact {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 32px;
+        padding: 20px 16px;
+      }
+    }
+    /* 横幅1200px以上の大きなPCモニターでは、画面幅に合わせて全体を自動拡大 */
+@media (min-width: 1201px) {
+  body {
+    zoom: calc(100vw / 1280);
+  }
+}
+
+/* タブレット〜小さめノートPC（769px〜1199px）では、はみ出さないよう自動縮小 */
+@media (min-width: 769px) and (max-width: 1199px) {
+  body {
+    zoom: calc(100vw / 1150);
+  }
+}
+
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html"><img src="teamgenesis2.avif" class="logo-img" alt="Team GENESiS TaiL"></a>
+    <nav aria-label="メインナビゲーション">
+      <ul class="nav-list">
+        <li><a href="#about" class="translate" data-ja="概要" data-en="About">概要</a></li>
+        <li><a href="sponsor.html" class="translate" data-ja="スポンサー" data-en="Sponsors">スポンサー</a></li>
+        <li><a href="contact.html" class="translate" data-ja="お問い合わせ" data-en="Contact">お問い合わせ</a></li>
+        <li class="lang-switch-item">
+          <label class="lang-switch" aria-label="言語切り替え">
+            <input type="checkbox" id="lang-toggle">
+            <span class="slider">
+              <span class="lang-text ja">JP</span>
+              <span class="lang-text en">EN</span>
+            </span>
+          </label>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="hero">
+    <div class="hero-content">
+      <img src="teamgenesis.png" alt="Team GENESiS TaiL" class="hero-logo">
+    </div>
+  </section>
+
+  <section id="stem">
+    <h2 class="translate" data-ja="STEM Racingとは?" data-en="What's STEM Racing?">STEM Racingとは?</h2>
+
+    <div class="stem-container">
+      <div class="stem-image-box">
+        <img src="stm.png" alt="STEM Racing" class="stem-img">
+      </div>
+
+      <div class="stem-text-box">
+        <p class="translate"
+           data-ja="STEM Racingは、Formula 1が支援する、次世代のための国際的STEM教育プログラムです。6歳から19歳までの学生が参加し、規定に沿って自作したミニチュアF1®カーを、20mの直線レーストラックで走らせてスピードを競います。ただし、単に速さだけを競うわけではありません。 設計、マーケティング、プレゼンテーション、広報活動、プロジェクトマネジメントなど、F1®チームの運営を模した一連の取り組みすべてが評価の対象です。STEM教育に根ざした、実践的で総合的な競技として構成されています。"
+           data-en="STEM Racing is a global STEM education program supported by Formula 1, designed for the next generation. Students aged 6 to 19 take part by designing and building their own miniature F1® cars, which they race on a 20-meter straight track. But it’s not just about speed. Participants are evaluated on a wide range of activities modeled after real F1® team operations—such as engineering, marketing, presentations, public relations, and project management. It’s a hands-on, comprehensive competition rooted in STEM education.">
+          STEM Racingは、Formula 1が支援する、次世代のための国際的STEM教育プログラムです。6歳から19歳までの学生が参加し、規定に沿って自作したミニチュアF1®カーを、20mの直線レーストラックで走らせてスピードを競います。ただし、単に速さだけを競うわけではありません。 設計、マーケティング、プレゼンテーション、広報活動、プロジェクトマネジメントなど、F1®チームの運営を模した一連の取り組みすべてが評価の対象です。STEM教育に根ざした、実践的で総合的な競技として構成されています。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="translate" data-ja="チーム概要" data-en="About Us">チーム概要</h2>
+    
+    <div class="about-container">
+      <div class="about-text-box">
+        <p class="about-text translate"
+           data-ja="Team GENESiS TaiLは、2025年10月に始動した少数精鋭のレーシングチームです。日本大会優勝、そして世界大会トップ20入りを目標に掲げ、日々挑戦を続けています。"
+           data-en="Launched in October 2025, Team GENESiS TaiL is a tight-knit team of dedicated members.&#10;Kosuke Takahashi—representative of &quot;Takahashi Racing,&quot; the first-ever racing team formed by high school student volunteers—serves as our Project Leader.&#10;We are taking on the challenge every day with our sights set on winning the National Championship and finishing in the Top 20 at the World Finals.">Team GENESiS TaiLは、2025年10月に始動した少数精鋭のレーシングチームです。
+          日本大会優勝、そして世界大会トップ20入りを目標に掲げ、日々挑戦を続けています。</p>
+      </div>
+
+      <div class="about-image-box">
+        <img src="teamgenesis.png" alt="Team GENESiS TaiL" class="about-img">
+      </div>
+    </div>
+  </section>
+
+  <section id="event">
+    <h2 class="translate" data-ja="イベント" data-en="Events">イベント</h2>
+
+    <div class="event-list">
+      <details class="event-card">
+        <summary class="event-summary">
+          <div class="event-summary-main">
+            <div class="event-meta">
+              <span class="event-status upcoming translate" data-ja="開催予定" data-en="UPCOMING">開催予定</span>
+              <time class="event-date" datetime="2026-08">2026.08（予定）</time>
+            </div>
+            <h3 class="event-title translate"
+                data-ja="STEM Racing Japan 日本大会 2026"
+                data-en="STEM Racing Japan National Finals 2026">STEM Racing Japan 日本大会 2026</h3>
+          </div>
+          <span class="event-toggle-icon" aria-hidden="true"></span>
+        </summary>
+
+        <div class="event-detail">
+          <p class="event-place translate"
+             data-ja="Tokyo Innovation Base (TIB)"
+             data-en="Venue: Tokyo Innovation Base (TiB)">Tokyo Innovation Base (TiB)</p>
+          <p class="event-desc translate"
+             data-ja="世界大会出場権をかけて日本全国のチームが競い合う公式大会です。マシン開発・プレゼンテーション・マーケティングの総合力で優勝を目指します。"
+             data-en="The official national competition where teams across Japan compete for a spot at the World Finals. We aim for victory through car engineering, presentation, and marketing.">世界大会出場権をかけて日本全国のチームが競い合う公式大会です。マシン開発・プレゼンテーション・マーケティングの総合力で優勝を目指します。</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="member">
+    <h2 class="translate" data-ja="メンバー" data-en="Member">メンバー</h2>
+   
+    <div class="member-grid">
+      <div class="member-card">
+        <a href="member-osuke.html" class="member-link">
+          <img src="osuke.png" alt="中田 桜輔" class="member-img">
+          <p class="member-role translate" data-ja="代表" data-en="Team Leader">代表</p>
+          <p class="member-name translate" data-ja="中田 桜輔" data-en="Nakada Osuke">中田 桜輔</p>
+        </a>
+      </div>
+
+      <div class="member-card">
+        <a href="member-eisuke.html" class="member-link">
+          <img src="eisuke.png" alt="辻 瑛介" class="member-img">
+          <p class="member-role translate" data-ja="エンジニア" data-en="Engineer">エンジニア</p>
+          <p class="member-name translate" data-ja="辻 瑛介" data-en="Tsuji Eisuke">辻 瑛介</p>
+        </a>
+      </div>
+
+      <div class="member-card">
+        <a href="member-tatsuki.html" class="member-link">
+          <img src="tatsuki2.png" alt="山田 樹" class="member-img">
+          <p class="member-role translate" data-ja="エンジニア" data-en="Engineer">エンジニア</p>
+          <p class="member-name translate" data-ja="山田 樹" data-en="Yamada Tatsuki">山田 樹</p>
+        </a>
+      </div>
+
+      <div class="member-card">
+        <a href="member-haruki.html" class="member-link">
+          <img src="yokoh.png" alt="横川 遙城" class="member-img">
+          <p class="member-role translate" data-ja="マーケティング チーフ" data-en="Marketing chief">マーケティング チーフ</p>
+          <p class="member-name translate" data-ja="横川 遙城" data-en="Yokokawa Haruki">横川 遙城</p>
+        </a>
+      </div>
+
+      <div class="member-card">
+        <a href="member-koya.html" class="member-link">
+          <img src="koya.png" alt="丸山 昊也" class="member-img">
+          <p class="member-role translate" data-ja="マーケティング" data-en="Marketing">マーケティング</p>
+          <p class="member-name translate" data-ja="丸山 昊也" data-en="Maruyama Koya">丸山 昊也</p>
+        </a>
+      </div>
+
+      <div class="member-card">
+        <a href="member-hibiki.html" class="member-link">
+          <img src="hibiki.png" alt="端山 日々萌" class="member-img">
+          <p class="member-role translate" data-ja="マーケティング" data-en="Marketing">マーケティング</p>
+          <p class="member-name translate" data-ja="端山 日々萌" data-en="Hayama Hibiki">端山 日々萌</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2 class="translate" data-ja="スポンサー" data-en="Sponsors">スポンサー</h2>
+    <p class="translate" data-ja="現在、私たちの挑戦をサポートしてくださるスポンサー様を募集しています。ご支援・ご相談はお問い合わせフォームよりお気軽にご連絡ください。" data-en="We are currently looking for sponsors to support our journey. Please feel free to reach out via our contact form.">現在、私たちの挑戦をサポートしてくださるスポンサー様を募集しています。<br>ご支援・ご相談はお問い合わせフォームよりお気軽にご連絡ください。</p>
+
+    <div class="sponsor-btn-group">
+      <a href="sponsor.html" class="sponsor-btn translate" data-ja="スポンサー 一覧" data-en="Our Sponsors">スポンサー 一覧</a>
+      <a href="contact.html" class="sponsor-btn translate" data-ja="スポンサーに関するお問い合わせ" data-en="Contact Us About Sponsorship">スポンサーに関するお問い合わせ</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-left">
+      <a href="https://www.instagram.com/genesis_tail_japan?fqnt=OHZwcXN5eWJyMXFv" target="_blank" rel="noopener noreferrer" class="instagram-link">
+        <svg class="instagram-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span class="translate" data-ja="Instagramで私たちをフォロー！" data-en="Follow us on Instagram!">Instagramで私たちをフォロー！</span>
+      </a>
+
+      <p class="trademark-text">
+        <strong class="translate" data-ja="本サイトに掲載されている「Team GENESiS TaiL」および「STEM Racing」のロゴ・名称に関する著作権・商標権は、それぞれの権利保有者に帰属します。無断転載・二次利用はご遠慮ください。" data-en="All copyrights, trademarks, and other intellectual property rights related to the &quot;Team GENESiS TaiL&quot; and &quot;STEM Racing&quot; names and logos featured on this website belong to their respective owners. Unauthorized reproduction, redistribution, or secondary use is strictly prohibited.">本サイトに掲載されている「Team GENESiS TaiL」および「STEM Racing」のロゴ・名称に関する著作権・商標権は、それぞれの権利保有者に帰属します。無断転載・二次利用はご遠慮ください。</strong>
+      </p>
+
+      <div class="button-wrapper">
+        <a href="disclosure.html" class="disclosure-btn translate" data-ja="商業情報の開示" data-en="Commercial Disclosure">商業情報の開示</a>
+      </div>
+    </div>
+
+    <div class="footer-right">
+      <img src="teamgenesis2.avif" alt="Team GENESiS TaiL" class="footer-logo">
+    </div>
+  </div>
+
+  <div class="footer-contact">
+    <p class="footer-contact-item">
+      <span class="translate" data-ja="TEL：" data-en="TEL: ">TEL：</span>
+      <a href="tel:000-0000-0000">000-0000-0000</a>
+    </p>
+    <p class="footer-contact-item">
+      <span class="translate" data-ja="MAIL：" data-en="MAIL: ">MAIL：</span>
+      <a href="mailto:teamgenesistail@gmail.com">teamgenesistail@gmail.com</a>
+    </p>
+  </div>
+
+  <div class="footer-copyright">
+    <p>&copy;2026 by Team GENESiS TaiL</p>
+  </div>
+</footer>
+
+<script>
+  const langToggle = document.getElementById('lang-toggle');
+  const translateElements = document.querySelectorAll('.translate');
+
+  langToggle.addEventListener('change', function() {
+    const lang = this.checked ? 'en' : 'ja';
+    document.documentElement.lang = lang;
+
+    translateElements.forEach(el => {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+  });
+
+  const revealTargets = document.querySelectorAll(
+    'main section h2, .stem-container, .about-container, .event-card, .member-card'
+  );
+
+  document.querySelectorAll('.member-grid .member-card').forEach((card, index) => {
+    card.style.transitionDelay = `${(index % 3) * 0.1}s`;
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+      } else {
+        entry.target.classList.remove('is-visible');
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -30px 0px'
+  });
+
+  revealTargets.forEach(el => {
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+
+  const siteHeader = document.querySelector('.site-header');
+  let lastScrollY = window.scrollY;
+
+  window.addEventListener('scroll', () => {
+    const currentScrollY = window.scrollY;
+
+    if (currentScrollY <= 100) {
+      siteHeader.classList.remove('is-hidden');
+    } else if (currentScrollY > lastScrollY) {
+      siteHeader.classList.add('is-hidden');
+    } else {
+      siteHeader.classList.remove('is-hidden');
+    }
+
+    lastScrollY = currentScrollY;
+  }, { passive: true });
+
+// コナミコマンド（↑ ↑ ↓ ↓ ← → ← → B A）で別ページへ移動
+  const konamiCode = [
+    'ArrowUp', 'ArrowUp',
+    'ArrowDown', 'ArrowDown',
+    'ArrowLeft', 'ArrowRight',
+    'ArrowLeft', 'ArrowRight',
+    'b', 'a'
+  ];
+  let konamiIndex = 0;
+
+  document.addEventListener('keydown', (e) => {
+    // 入力されたキーを小文字に揃えて判定（大文字のBやAでも反応するようにする）
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+
+    if (key === konamiCode[konamiIndex]) {
+      konamiIndex++;
+      // すべて正しく入力されたらページ移動
+      if (konamiIndex === konamiCode.length) {
+        konamiIndex = 0;
+        window.location.href = 'genesis_virus_simulation_intro.html'; // ← 移動先のHTMLファイル名やURLに変更
+      }
+    } else {
+      // 途中で間違えたら最初からやり直し（ただし1文字目の↑だった場合は1からカウント）
+      konamiIndex = (key === konamiCode[0]) ? 1 : 0;
+    }
+  });
+</script>
+</body>
+</html>

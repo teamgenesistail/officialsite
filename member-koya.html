@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-ja="丸山 昊也 | Team GENESiS TaiL 公式" data-en="Maruyama Koya | Team GENESiS TaiL Official">丸山 昊也 | Team GENESiS TaiL 公式</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <style>
+    /* ==========================================================================
+       1. Base & Reset
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      line-height: 1.8;
+      line-break: strict;
+      word-break: normal;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    section[id] {
+      scroll-margin-top: 24px;
+    }
+
+    /* ==========================================================================
+       2. Header & Navigation
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: 100px;
+      background-color: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid #ffffff;
+      transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .site-header.is-hidden {
+      transform: translateY(-100%);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-img {
+      width: 150px;
+      height: 50px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-list a {
+      position: relative;
+      text-decoration: none;
+      color: #f0f8ff;
+      font-weight: bold;
+      padding-bottom: 4px;
+      transition: color 0.2s;
+    }
+
+    .nav-list a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: #ffffff;
+      transition: width 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .nav-list a:hover {
+      color: #aaaaaa;
+    }
+
+    .nav-list a:hover::after {
+      width: 100%;
+    }
+
+    /* Language Switch */
+    .lang-switch {
+      position: relative;
+      display: inline-block;
+      width: 68px;
+      height: 28px;
+      cursor: pointer;
+    }
+
+    .lang-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background-color: #222222;
+      border: 1px solid #555555;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 9px;
+      transition: 0.3s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 28px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      border-radius: 20px;
+      transition: transform 0.3s ease;
+      z-index: 1;
+    }
+
+    .lang-text {
+      font-size: 11px;
+      font-weight: bold;
+      z-index: 2;
+      transition: color 0.3s;
+      user-select: none;
+    }
+
+    .lang-text.ja {
+      color: #000000;
+    }
+
+    .lang-text.en {
+      color: #aaaaaa;
+    }
+
+    .lang-switch input:checked + .slider::before {
+      transform: translateX(32px);
+    }
+
+    .lang-switch input:checked + .slider .ja {
+      color: #aaaaaa;
+    }
+
+    .lang-switch input:checked + .slider .en {
+      color: #000000;
+    }
+
+    /* ==========================================================================
+       3. Section: Member Detail (#about) & Profile List
+       ========================================================================== */
+    #about {
+      background-color: #000000;
+      border-bottom: 3px solid #ffffff;
+      padding: 100px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    main section h2 {
+      text-align: center;
+      font-size: 2rem;
+      color: #ffffff;
+      margin: 0 auto 48px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #ffffff;
+      width: fit-content;
+      letter-spacing: 0.06em;
+    }
+
+    .about-container {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+    }
+
+    .about-image-box {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .about-img {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      border: 2px solid #ffffff;
+      border-radius: 12px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .about-img:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(255, 255, 255, 0.12);
+    }
+
+    .about-text-box {
+      flex: 1.2;
+      display: block;
+    }
+
+    /* プロフィール項目リスト */
+    .disclosure-list {
+      margin: 0;
+      padding: 0;
+    }
+
+    .disclosure-row {
+      display: flex;
+      gap: 24px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .disclosure-row:first-child {
+      padding-top: 0;
+    }
+
+    .disclosure-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .disclosure-row dt {
+      flex: 0 0 130px;
+      text-align: right;
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #ffffff;
+    }
+
+    .disclosure-row dd {
+      flex: 1;
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: #e6e8ec;
+    }
+
+    /* ==========================================================================
+       4. Button & Scroll Reveal
+       ========================================================================== */
+    .back-btn-wrapper {
+      margin-top: 56px;
+    }
+
+    .sponsor-btn {
+      display: inline-block;
+      background-color: transparent;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: bold;
+      padding: 12px 36px;
+      border-radius: 50px;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      transition: color 0.3s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .sponsor-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -10%;
+      width: 0%;
+      height: 100%;
+      background-color: #ffffff;
+      transform: skewX(-15deg);
+      transition: width 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+      z-index: -1;
+    }
+
+    .sponsor-btn:hover::before {
+      width: 120%;
+    }
+
+    .sponsor-btn:hover {
+      background-color: transparent;
+      color: #000000;
+      transform: translateY(-2px);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       5. Responsive
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .site-header {
+        height: auto;
+        min-height: 72px;
+        padding: 10px 0;
+      }
+
+      .header-inner {
+        padding: 0 12px;
+        gap: 8px;
+      }
+
+      .logo-img {
+        width: 104px;
+        height: auto;
+        flex-shrink: 0;
+      }
+
+      .nav-list {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .nav-list a {
+        font-size: 0.8rem;
+        white-space: nowrap;
+      }
+
+      .lang-switch {
+        width: 58px;
+        height: 24px;
+        transform: scale(0.95);
+      }
+
+      .slider::before {
+        height: 16px;
+        width: 24px;
+      }
+
+      .lang-switch input:checked + .slider::before {
+        transform: translateX(26px);
+      }
+
+      .lang-text {
+        font-size: 10px;
+      }
+
+      #about {
+        padding: 56px 20px;
+      }
+
+      #about h2 {
+        font-size: 1.6rem;
+        margin-bottom: 28px;
+      }
+
+      .about-container {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .about-img {
+        max-width: 100%;
+      }
+
+      .disclosure-row {
+        flex-direction: column;
+        gap: 6px;
+        padding: 16px 0;
+      }
+
+      .disclosure-row dt {
+        flex: none;
+        text-align: left;
+        font-size: 1rem;
+      }
+
+      .disclosure-row dd {
+        font-size: 1rem;
+      }
+    }
+
+    /* 横幅1200px以上の大きなPCモニターでは、画面幅に合わせて全体を自動拡大 */
+@media (min-width: 1201px) {
+  body {
+    zoom: calc(100vw / 1280);
+  }
+}
+
+/* タブレット〜小さめノートPC（769px〜1199px）では、はみ出さないよう自動縮小 */
+@media (min-width: 769px) and (max-width: 1199px) {
+  body {
+    zoom: calc(100vw / 1150);
+  }
+}
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html"><img src="teamgenesis2.avif" class="logo-img" alt="Team GENESiS TaiL"></a>
+    <nav aria-label="メインナビゲーション">
+      <ul class="nav-list">
+        <li><a href="index.html#about" class="translate" data-ja="概要" data-en="About">概要</a></li>
+        <li><a href="sponsor.html" class="translate" data-ja="スポンサー" data-en="Sponsors">スポンサー</a></li>
+        <li><a href="contact.html" class="translate" data-ja="お問い合わせ" data-en="Contact">お問い合わせ</a></li>
+        <li class="lang-switch-item">
+          <label class="lang-switch" aria-label="言語切り替え">
+            <input type="checkbox" id="lang-toggle">
+            <span class="slider">
+              <span class="lang-text ja">JP</span>
+              <span class="lang-text en">EN</span>
+            </span>
+          </label>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="about">
+    <h2 class="translate"
+        data-ja="マーケティング / 丸山 昊也"
+        data-en="Marketing / Maruyama Koya">マーケティング / 丸山 昊也</h2>
+
+    <div class="about-container">
+      <!-- 左側：メンバー写真 -->
+      <div class="about-image-box">
+        <img src="koya.png" alt="丸山 昊也" class="about-img">
+      </div>
+
+      <!-- 右側：自己紹介項目 -->
+      <div class="about-text-box">
+        <dl class="disclosure-list">
+          <div class="disclosure-row">
+            <dt class="translate"
+                data-ja="部活 ："
+                data-en="Club :">部活 ：</dt>
+            <dd class="translate"
+                data-ja="テニス部"
+                data-en="Tennis Club">テニス部</dd>
+          </div>
+
+          <div class="disclosure-row">
+            <dt class="translate"
+                data-ja="趣味 ："
+                data-en="Hobby :">趣味 ：</dt>
+            <dd class="translate"
+                data-ja="〇〇、〇〇"
+                data-en="〇〇, 〇〇">〇〇、〇〇</dd>
+          </div>
+
+          <div class="disclosure-row">
+            <dt class="translate"
+                data-ja="意気込み ："
+                data-en="Message :">意気込み ：</dt>
+            <dd class="translate"
+                data-ja="日本大会優勝、そして世界大会トップ20入りを目指して全力で頑張ります！"
+                data-en="I will give it my all to win the National Championship and finish in the Top 20 at the World Finals!">日本大会優勝、そして世界大会トップ20入りを目指して全力で頑張ります！</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="back-btn-wrapper">
+      <a href="index.html#member"
+         class="sponsor-btn translate"
+         data-ja="メンバー 一覧へ戻る"
+         data-en="Back to Members">メンバー 一覧へ戻る</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  const langToggle = document.getElementById('lang-toggle');
+  const translateElements = document.querySelectorAll('.translate');
+  const pageTitle = document.querySelector('title');
+
+  langToggle.addEventListener('change', function() {
+    const lang = this.checked ? 'en' : 'ja';
+    document.documentElement.lang = lang;
+
+    translateElements.forEach(el => {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+
+    if (pageTitle && pageTitle.hasAttribute('data-' + lang)) {
+      document.title = pageTitle.getAttribute('data-' + lang);
+    }
+  });
+
+  // スクロール連動アニメーション
+  const revealTargets = document.querySelectorAll(
+    'main section h2, .about-container'
+  );
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+      } else {
+        entry.target.classList.remove('is-visible');
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -30px 0px'
+  });
+
+  revealTargets.forEach(el => {
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+
+  // スクロール方向に応じたヘッダーの表示・非表示
+  const siteHeader = document.querySelector('.site-header');
+  let lastScrollY = window.scrollY;
+
+  window.addEventListener('scroll', () => {
+    const currentScrollY = window.scrollY;
+
+    if (currentScrollY <= 100) {
+      siteHeader.classList.remove('is-hidden');
+    } else if (currentScrollY > lastScrollY) {
+      siteHeader.classList.add('is-hidden');
+    } else {
+      siteHeader.classList.remove('is-hidden');
+    }
+
+    lastScrollY = currentScrollY;
+  }, { passive: true });
+</script>
+
+</body>
+</html>
