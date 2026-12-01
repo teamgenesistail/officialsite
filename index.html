@@ -1295,28 +1295,39 @@
     lastScrollY = currentScrollY;
   }, { passive: true });
 
-// コナミコマンド（↑ ↑ ↓ ↓ ← → ← → B A）で別ページへ移動
-  const secretCode = [
-  'y', 'o', 'k', 'o', 'k', 'a', 'w', 'a'
+// コマンドの配列と、完成したときの移動先URLをペアで定義
+const secretCommands = [
+  {
+    keys: ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'],
+    url: 'genesis_virus_simulation_intro.html'
+  },
+  {
+    keys: ['y', 'o', 'k', 'o', 'k', 'a', 'w', 'a'],
+    url: 'https://www.google.com'
+  }
 ];
-let currentIndex = 0;
+
+// 各コマンドの現在の入力位置を記録する配列（最初はすべて 0）
+const commandIndices = secretCommands.map(() => 0);
 
 document.addEventListener('keydown', (e) => {
   // 入力されたキーを小文字に揃えて判定（大文字でも反応するようにする）
   const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
 
-  if (key === secretCode[currentIndex]) {
-    currentIndex++;
-    // すべて正しく入力されたらページ移動
-    if (currentIndex === secretCode.length) {
-      currentIndex = 0;
-      window.location.href = 'genesis_virus_simulation_intro.html'; // ← 移動先のHTMLファイル名やURLに変更
+  secretCommands.forEach((command, i) => {
+    if (key === command.keys[commandIndices[i]]) {
+      commandIndices[i]++;
+      
+      // すべて正しく入力されたら、そのコマンドに設定されたURLへ移動
+      if (commandIndices[i] === command.keys.length) {
+        commandIndices.fill(0);
+        window.location.href = command.url;
+      }
+    } else {
+      // 途中で間違えたらリセット（1文字目と一致していれば 1 からカウント）
+      commandIndices[i] = (key === command.keys[0]) ? 1 : 0;
     }
-  }
-  else {
-    // 途中で間違えたら最初からやり直し（ただし1文字目の 'y' だった場合は1からカウント）
-    currentIndex = (key === secretCode[0]) ? 1 : 0;
-  }
+  });
 });
 </script>
 </body>
